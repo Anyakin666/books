@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+    <p><a href="/add">+ Добавить книгу</a></p>
+
+    <form method="get" action="/">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск по названию">
+        <button type="submit">Найти</button>
+    </form>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                {{ book.title }} — {{ book.author }} ({{ book.year }}) — {{ book.status }}
+            </li>
+        {% else %}
+            <li>Книг не найдено</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
