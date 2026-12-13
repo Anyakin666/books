@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Список книг</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>Список книг</h1>
+
     <p><a href="/add">+ Добавить книгу</a></p>
 
     <form method="get" action="/">
@@ -13,18 +15,32 @@
         <button type="submit">Найти</button>
     </form>
 
-    <ul>
+    <table>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
         {% for book in books %}
-            <li>
-                {{ book.title }} — {{ book.author }} ({{ book.year }}) — {{ book.status }}
-                <a href="/edit/{{ book.id }}">Редактировать</a>
-                <form method="post" action="/delete/{{ book.id }}" style="display:inline;">
-                    <button type="submit" onclick="return confirm('Удалить книгу?')">Удалить</button>
-                </form>
-            </li>
+            <tr>
+                <td><a href="/books/{{ book.id }}">{{ book.title }}</a></td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.year }}</td>
+                <td>{{ book.status }}</td>
+                <td>
+                    <a href="/edit/{{ book.id }}" class="btn-edit">Редактировать</a>
+                    <form method="post" action="/delete/{{ book.id }}" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Удалить книгу?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
         {% else %}
-            <li>Книг не найдено</li>
+            <tr>
+                <td colspan="5">Книг не найдено</td>
+            </tr>
         {% endfor %}
-    </ul>
+    </table>
 </body>
 </html>

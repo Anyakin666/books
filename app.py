@@ -26,6 +26,14 @@ def index():
     return render_template('index.html', books=filtered, query=query)
 
 
+@app.route("/books/<int:book_id>")
+def show(book_id):
+    book = next((b for b in books if b['id'] == book_id), None)
+    if book is None:
+        abort(404)
+    return render_template('show.html', book=book)
+
+
 @app.route("/add", methods=["GET", "POST"])
 def add():
     global next_id
