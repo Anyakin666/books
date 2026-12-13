@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать книгу</title>
+</head>
+<body>
+    <h1>Редактировать книгу</h1>
+
+    <form method="post" action="/edit/{{ book.id }}">
+        <p>
+            <label>Название:<br>
+                <input type="text" name="title" value="{{ book.title }}" required>
+            </label>
+        </p>
+        <p>
+            <label>Автор:<br>
+                <input type="text" name="author" value="{{ book.author }}" required>
+            </label>
+        </p>
+        <p>
+            <label>Год:<br>
+                <input type="number" name="year" value="{{ book.year }}" required>
+            </label>
+        </p>
+        <p>
+            <label>Статус:<br>
+                <select name="status">
+                    <option value="хочу прочитать" {% if book.status == 'хочу прочитать' %}selected{% endif %}>Хочу прочитать</option>
+                    <option value="читаю" {% if book.status == 'читаю' %}selected{% endif %}>Читаю</option>
+                    <option value="прочитано" {% if book.status == 'прочитано' %}selected{% endif %}>Прочитано</option>
+                </select>
+            </label>
+        </p>
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <p><a href="/">← Назад к списку</a></p>
+</body>
+</html>

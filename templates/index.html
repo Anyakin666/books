@@ -17,6 +17,7 @@
         {% for book in books %}
             <li>
                 {{ book.title }} — {{ book.author }} ({{ book.year }}) — {{ book.status }}
+                <a href="/edit/{{ book.id }}">Редактировать</a>
             </li>
         {% else %}
             <li>Книг не найдено</li>

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 
 app = Flask(__name__)
 
@@ -41,6 +41,23 @@ def add():
         next_id += 1
         return redirect(url_for('index'))
     return render_template('add.html')
+
+
+@app.route("/edit/<int:book_id>", methods=["GET", "POST"])
+def edit(book_id):
+    book = next((b for b in books if b['id'] == book_id), None)
+    if book is None:
+        abort(404)
+
+    if request.method == "POST":
+        book['title'] = request.form['title']
+        book['author'] = request.form['author']
+        book['year'] = request.form['year']
+        book['status'] = request.form['status']
+        return redirect(url_for('index'))
+
+    return render_template('edit.html', book=book)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
