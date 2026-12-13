@@ -18,6 +18,9 @@
             <li>
                 {{ book.title }} — {{ book.author }} ({{ book.year }}) — {{ book.status }}
                 <a href="/edit/{{ book.id }}">Редактировать</a>
+                <form method="post" action="/delete/{{ book.id }}" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Удалить книгу?')">Удалить</button>
+                </form>
             </li>
         {% else %}
             <li>Книг не найдено</li>

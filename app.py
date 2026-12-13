@@ -59,5 +59,15 @@ def edit(book_id):
     return render_template('edit.html', book=book)
 
 
+@app.route("/delete/<int:book_id>", methods=["POST"])
+def delete(book_id):
+    global books
+    book = next((b for b in books if b['id'] == book_id), None)
+    if book is None:
+        abort(404)
+    books = [b for b in books if b['id'] != book_id]
+    return redirect(url_for('index'))
+
+
 if __name__ == "__main__":
     app.run(debug=True)
